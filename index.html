@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#07152d">
+  <title>Super Pixel Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">★</span><span>SUPER PIXEL <b>QUEST</b></span></div>
+      <div class="top-actions"><span class="chip">NIVEAU <strong id="level-label">1</strong>/50</span><button id="sound-btn" class="icon-btn" type="button" aria-label="Couper le son">♫</button><button id="pause-btn" class="icon-btn" type="button" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <section class="game-frame">
+      <canvas id="game" width="960" height="540" aria-label="Jeu de plateformes"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel intro-panel">
+          <div class="panel-status"><span class="status-light"></span> ARCADE SYSTEM <b>ONLINE</b><span>JOUEUR 01</span></div>
+          <div class="eyebrow">UNE AVENTURE RÉTRO-MODERNE</div>
+          <h1>SUPER PIXEL<br><span>QUEST</span></h1>
+          <p>Bondis, explore et maîtrise la boule de feu dans 50 niveaux toujours plus intenses.</p>
+          <button id="start-btn" class="primary-btn" type="button">COMMENCER L'AVENTURE <span>→</span></button>
+          <div class="controls"><span><kbd>←</kbd><kbd>→</kbd> se déplacer</span><span><kbd>↑</kbd> ou <kbd>W</kbd> sauter</span><span><kbd>ESPACE</kbd> boule de feu</span></div>
+        </div>
+      </div>
+      <div id="controls-book" class="overlay hidden"><div class="panel book-panel"><div class="panel-status"><span class="status-light"></span> TUTORIEL <b>READY</b><span>MISSION 01</span></div><div class="book-ribbon">MANUEL DU HÉROS</div><div class="eyebrow">AVANT DE COMMENCER</div><h2>Le livre des commandes</h2><p>Maîtrise chaque mouvement pour traverser les 50 niveaux.</p><div class="command-grid"><div class="command"><span class="command-icon">←</span><strong>Aller à gauche</strong><small>Déplacer le personnage vers la gauche</small></div><div class="command"><span class="command-icon">→</span><strong>Aller à droite</strong><small>Déplacer le personnage vers la droite</small></div><div class="command"><span class="command-icon">↑</span><strong>Sauter</strong><small>Enchaîner jusqu'à 3 sauts</small></div><div class="command"><span class="command-icon">↓</span><strong>Petit saut aérien</strong><small>Uniquement dans les airs</small></div><div class="command"><span class="command-icon">ESPACE</span><strong>Boule de feu</strong><small>Élimine les ennemis</small></div><div class="command"><span class="command-icon">P</span><strong>Pause</strong><small>Mettre l'aventure en pause</small></div></div><button id="book-start-btn" class="primary-btn" type="button">LANCER LA MISSION <span>→</span></button></div></div>
+      <div id="pause-card" class="overlay hidden"><div class="panel small-panel"><div class="panel-status"><span class="status-light amber"></span> TRANSMISSION <b>PAUSED</b><span>JOUEUR 01</span></div><div class="eyebrow">PAUSE</div><h2>Prends ton souffle.</h2><button id="resume-btn" class="primary-btn" type="button">REPRENDRE LA PARTIE <span>→</span></button><p class="hint">Tu peux aussi appuyer sur P ou Échap.</p></div></div>
+      <div id="result-card" class="overlay hidden"><div class="panel small-panel"><div class="panel-status"><span class="status-light amber"></span> MISSION <b>COMPLETE</b><span>JOUEUR 01</span></div><div id="result-eyebrow" class="eyebrow">MONDE TERMINÉ</div><h2 id="result-title">Bravo !</h2><p id="result-text"></p><button id="result-btn" class="primary-btn" type="button">NIVEAU SUIVANT <span>→</span></button></div></div>
+    </section>
+    <footer class="helpbar"><span><i class="dot blue"></i> Objectif : atteindre le drapeau</span><span><i class="dot gold"></i> Pièce : +25 pts</span><span class="lives">♥ <b id="lives-label">5</b></span><span class="progress"><b id="score-label">0</b> pts</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
